@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles */
+body {
+  @apply bg-f1-black text-white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Grid layout styles */
+.react-grid-item {
+  @apply transition-all duration-200;
+}
+
+.react-grid-item.react-grid-placeholder {
+  @apply bg-f1-red/20 border-2 border-dashed border-f1-red rounded-lg;
+}
+
+.react-grid-item > .react-resizable-handle {
+  @apply opacity-0 transition-opacity;
+}
+
+.react-grid-item:hover > .react-resizable-handle {
+  @apply opacity-100;
+}
+
+.react-resizable-handle::after {
+  @apply border-gray-500;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-600 rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500;
+}
+
+/* Tabular numbers for telemetry displays */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

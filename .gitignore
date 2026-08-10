@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Database / runtime data
+*.db
+*.sqlite
+*.sqlite3
+data/telemetry/
+
+# macOS
+.DS_Store
