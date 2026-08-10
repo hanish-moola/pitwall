@@ -188,7 +188,7 @@ backend/
   websocket/       live telemetry broadcast to the frontend
   ai/              AI race engineer (Claude API)
 frontend/          React + Vite dashboard
-plan.md            Full data model / storage design spec this backend implements
+
 ```
 
 ## Data reset / cleanup
