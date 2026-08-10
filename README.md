@@ -12,6 +12,9 @@ own setup, or just grab the parts that are useful to them. If you also want a da
 around the telemetry you actually care about instead of whatever the game gives you by default,
 PRs and ideas are welcome.
 
+![F1 Telemetry live dashboard](docs/screenshots/dashboard-night.png)
+![F1 Telemetry live dashboard, paper ground](docs/screenshots/dashboard-paper.png)
+
 Point the game's UDP telemetry stream at your machine and get:
 
 - A live dashboard (speed, throttle/brake, tyres, ERS, gear/RPM, track position, weather) over
@@ -81,6 +84,17 @@ make seed-demo
 ```
 
 Safe to re-run, each run adds a new demo session rather than touching existing data.
+
+Want to see the *live* dashboard (the screenshot above) instead, without the game running? Stream a
+synthetic lap over real UDP packets — same wire format the game uses, so it exercises the whole
+pipeline (UDP receiver → decoder → WebSocket → dashboard):
+
+```bash
+poetry run python -m backend.scripts.demo_udp_sender
+```
+
+Leave it running and open the dashboard; it loops a lap at Sakhir with braking zones, DRS, tyre
+temp/wear drift, fuel burn, and ERS deploy.
 
 ### Manual setup (without `make`)
 

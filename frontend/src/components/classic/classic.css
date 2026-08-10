@@ -1,0 +1,164 @@
+/* "Classical" dashboard — editorial serif design, warm dark/paper grounds. */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+.classic-dash {
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Lora', serif;
+  font-family: var(--font-body);
+  background: var(--cd-bg);
+  color: var(--cd-text);
+  border-radius: 10px;
+  padding: 20px 22px;
+  border: 1px solid var(--cd-hair);
+}
+
+.cd-toprow {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--cd-hair);
+  margin-bottom: 16px;
+}
+
+.cd-brand {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.cd-kicker {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cd-muted);
+}
+
+.cd-live {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cd-muted);
+}
+
+.cd-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3fa06a;
+  box-shadow: 0 0 8px #3fa06a;
+}
+
+.cd-ground-toggle {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cd-muted);
+  background: transparent;
+  border: 1px solid var(--cd-hair);
+  border-radius: 3px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.cd-ground-toggle:hover {
+  color: var(--cd-gold);
+  border-color: var(--cd-gold);
+}
+
+.cd-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .cd-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cd-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cd-panel {
+  background: var(--cd-panel);
+  border: 1px solid var(--cd-hair);
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+
+.cd-panel-title {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cd-gold);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.cd-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cd-muted);
+}
+
+.cd-num {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-bar-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--cd-track);
+}
+
+.cd-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.cd-tyre-card {
+  border: 1px solid var(--cd-hair);
+  border-radius: 5px;
+  padding: 12px 14px;
+}
+
+.cd-wear-bar {
+  width: 26px;
+  height: 94px;
+  border-radius: 4px;
+  background: var(--cd-track);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border: 1px solid var(--cd-hair);
+}
+
+.cd-full {
+  grid-column: 1 / -1;
+}
+
+.cd-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  color: var(--cd-muted);
+  font-family: var(--font-heading);
+  font-size: 18px;
+}

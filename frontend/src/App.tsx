@@ -5,13 +5,14 @@
 import { useState, useEffect, useRef } from 'react';
 import { useWebSocket } from './hooks';
 import { DashboardGrid, DashboardToolbar } from './components/dashboard';
+import { ClassicDashboard } from './components/classic';
 import { ConnectionStatus } from './components/ConnectionStatus';
 import { LapReview } from './components/analysis';
 
 function App() {
   const { connectionState } = useWebSocket();
   const [width, setWidth] = useState(1200);
-  const [view, setView] = useState<'dashboard' | 'review'>('dashboard');
+  const [view, setView] = useState<'classic' | 'custom' | 'review'>('classic');
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Track container width for grid layout
@@ -37,14 +38,24 @@ function App() {
             <span className="text-sm text-gray-400">Real-time Dashboard</span>
             <nav className="flex gap-1 ml-4">
               <button
-                onClick={() => setView('dashboard')}
+                onClick={() => setView('classic')}
                 className={`px-3 py-1 rounded text-sm ${
-                  view === 'dashboard'
+                  view === 'classic'
                     ? 'bg-f1-red text-white'
                     : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
                 }`}
               >
                 Dashboard
+              </button>
+              <button
+                onClick={() => setView('custom')}
+                className={`px-3 py-1 rounded text-sm ${
+                  view === 'custom'
+                    ? 'bg-f1-red text-white'
+                    : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+                }`}
+              >
+                Custom Grid
               </button>
               <button
                 onClick={() => setView('review')}
@@ -63,14 +74,14 @@ function App() {
       </header>
 
       {/* Toolbar */}
-      {view === 'dashboard' && <DashboardToolbar />}
+      {view === 'custom' && <DashboardToolbar />}
 
       {/* Main content */}
       <main ref={containerRef} className="p-4">
         {view === 'review' ? (
           <LapReview />
         ) : connectionState === 'connected' ? (
-          <DashboardGrid width={width} />
+          view === 'classic' ? <ClassicDashboard /> : <DashboardGrid width={width} />
         ) : (
           <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
             <div className="text-6xl mb-4">🏎️</div>
@@ -99,7 +110,11 @@ function App() {
               <p className="text-xs text-gray-500 mb-2">
                 Dashboard preview (no live data):
               </p>
-              <DashboardGrid width={Math.min(width, 800)} />
+              {view === 'classic' ? (
+                <ClassicDashboard />
+              ) : (
+                <DashboardGrid width={Math.min(width, 800)} />
+              )}
             </div>
           </div>
         )}

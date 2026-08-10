@@ -155,6 +155,7 @@ async def websocket_telemetry(websocket: WebSocket):
         Channel.LAP_DATA,
         Channel.SESSION,
         Channel.CAR_STATUS,
+        Channel.CAR_DAMAGE,
     }
     await manager.subscribe(client_id, default_channels)
 

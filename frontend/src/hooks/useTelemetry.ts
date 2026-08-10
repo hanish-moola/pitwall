@@ -62,10 +62,12 @@ export function useTyreWear() {
  */
 export function useLapTimes() {
   const lapData = useTelemetryStore((state) => state.lapData);
+  const bestLapMs = useTelemetryStore((state) => state.bestLapMs);
 
   return {
     currentLapTime: lapData?.current_lap_time_ms ?? 0,
     lastLapTime: lapData?.last_lap_time_ms ?? 0,
+    bestLapTime: bestLapMs ?? 0,
     currentLap: lapData?.current_lap_num ?? 0,
     sector: lapData?.sector ?? 0,
     sector1Time: lapData?.sector1_time_ms ?? 0,
@@ -132,6 +134,7 @@ export function useSession() {
     trackTemp: session?.track_temperature ?? 0,
     airTemp: session?.air_temperature ?? 0,
     totalLaps: session?.total_laps ?? 0,
+    trackId: session?.track_id ?? -1,
     sessionType: session?.session_type ?? 0,
     sessionTypeName: getSessionTypeName(session?.session_type ?? 0),
   };
@@ -232,6 +235,15 @@ export function formatLapTime(ms: number): string {
   const minutes = Math.floor(ms / 60000);
   const seconds = ((ms % 60000) / 1000).toFixed(3);
   return `${minutes}:${seconds.padStart(6, '0')}`;
+}
+
+/**
+ * Format a delta in milliseconds as a signed seconds string, e.g. "-0.212"
+ */
+export function formatDeltaMs(ms: number): string {
+  const seconds = ms / 1000;
+  const sign = seconds < 0 ? '−' : '+';
+  return `${sign}${Math.abs(seconds).toFixed(3)}`;
 }
 
 /**

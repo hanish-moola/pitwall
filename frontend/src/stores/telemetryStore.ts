@@ -32,6 +32,9 @@ interface TelemetryState {
   lapData: LapDataItem | null;
   setLapData: (lapData: LapDataItem) => void;
 
+  // Best valid lap seen this session (client-tracked, ms)
+  bestLapMs: number | null;
+
   // Player car status
   carStatus: CarStatusData | null;
   setCarStatus: (carStatus: CarStatusData) => void;
@@ -68,6 +71,7 @@ const initialState = {
   session: null,
   telemetry: null,
   lapData: null,
+  bestLapMs: null,
   carStatus: null,
   carDamage: null,
   telemetryHistory: [],
@@ -98,7 +102,18 @@ export const useTelemetryStore = create<TelemetryState>((set, get) => ({
     state.addToHistory(point);
   },
 
-  setLapData: (lapData) => set({ lapData }),
+  setLapData: (lapData) => {
+    const prev = get().lapData;
+    const isNewCompletedLap =
+      lapData.last_lap_time_ms > 0 && lapData.last_lap_time_ms !== prev?.last_lap_time_ms;
+    set((state) => ({
+      lapData,
+      bestLapMs:
+        isNewCompletedLap && (state.bestLapMs === null || lapData.last_lap_time_ms < state.bestLapMs)
+          ? lapData.last_lap_time_ms
+          : state.bestLapMs,
+    }));
+  },
 
   setCarStatus: (carStatus) => set({ carStatus }),
 
