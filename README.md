@@ -1,4 +1,4 @@
-# F1 Telemetry App
+# Pitwall
 
 I built this because I want to actually get better at F1 26. Not just put in laps, but understand
 my racecraft, my pace, where I'm losing time on braking or throttle or just bad lines through a
@@ -12,8 +12,8 @@ own setup, or just grab the parts that are useful to them. If you also want a da
 around the telemetry you actually care about instead of whatever the game gives you by default,
 PRs and ideas are welcome.
 
-![F1 Telemetry live dashboard](docs/screenshots/dashboard-night.png)
-![F1 Telemetry live dashboard, paper ground](docs/screenshots/dashboard-paper.png)
+![Pitwall live dashboard](docs/screenshots/dashboard-night.png)
+![Pitwall live dashboard, paper ground](docs/screenshots/dashboard-paper.png)
 
 Point the game's UDP telemetry stream at your machine and get:
 
@@ -130,6 +130,28 @@ In the F1 game: **Settings → Telemetry Settings**
 Once telemetry is flowing, `GET http://localhost:8001/` will show `packets_received` increasing,
 and a new session will appear at `GET http://localhost:8001/api/sessions` as soon as you're on
 track.
+
+### Remote machine (over the internet)
+
+If the game runs on a different network than this backend, don't expose UDP 20777 directly to the
+internet (it's unauthenticated — anyone who finds it can inject or flood the receiver). Instead,
+put both machines on a [Tailscale](https://tailscale.com/) tunnel, then point the game at the
+backend's Tailscale IP like any other UDP target:
+
+```bash
+brew install --cask tailscale   # macOS; see tailscale.com/download for other OSes
+```
+
+1. Open the Tailscale app on the backend machine and sign in; run `tailscale ip -4` to get its
+   tunnel address (e.g. `100.x.y.z`).
+2. Install/sign in to Tailscale on the game machine (console/PC) with the same account — on
+   console, the Tailscale app runs on a PC/router acting as a subnet router, or use a PC as the
+   relay if the console itself can't run Tailscale.
+3. In the game's **UDP IP Address** setting, use the backend's `100.x.y.z` Tailscale IP instead of
+   a public IP, port stays `20777`.
+
+No router port-forwarding or DDNS needed; the tunnel is encrypted and only devices on your
+Tailnet can reach port 20777.
 
 ## Configuration
 
