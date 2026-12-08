@@ -7,12 +7,11 @@ import { useWebSocket } from './hooks';
 import { DashboardGrid, DashboardToolbar } from './components/dashboard';
 import { ClassicDashboard } from './components/classic';
 import { ConnectionStatus } from './components/ConnectionStatus';
-import { LapReview } from './components/analysis';
 
 function App() {
   const { connectionState } = useWebSocket();
   const [width, setWidth] = useState(1200);
-  const [view, setView] = useState<'classic' | 'custom' | 'review'>('classic');
+  const [view, setView] = useState<'classic' | 'custom'>('classic');
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Track container width for grid layout
@@ -34,7 +33,7 @@ function App() {
       <header className="bg-f1-gray border-b border-gray-700">
         <div className="px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <h1 className="text-xl font-bold text-f1-red">F1 Telemetry</h1>
+            <h1 className="text-xl font-bold text-f1-red">Pitwall</h1>
             <span className="text-sm text-gray-400">Real-time Dashboard</span>
             <nav className="flex gap-1 ml-4">
               <button
@@ -57,16 +56,6 @@ function App() {
               >
                 Custom Grid
               </button>
-              <button
-                onClick={() => setView('review')}
-                className={`px-3 py-1 rounded text-sm ${
-                  view === 'review'
-                    ? 'bg-f1-red text-white'
-                    : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
-                }`}
-              >
-                Lap Review
-              </button>
             </nav>
           </div>
           <ConnectionStatus state={connectionState} />
@@ -78,9 +67,7 @@ function App() {
 
       {/* Main content */}
       <main ref={containerRef} className="p-4">
-        {view === 'review' ? (
-          <LapReview />
-        ) : connectionState === 'connected' ? (
+        {connectionState === 'connected' ? (
           view === 'classic' ? <ClassicDashboard /> : <DashboardGrid width={width} />
         ) : (
           <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
@@ -123,7 +110,7 @@ function App() {
       {/* Footer */}
       <footer className="fixed bottom-0 left-0 right-0 bg-f1-gray border-t border-gray-700 px-4 py-2">
         <div className="flex items-center justify-between text-xs text-gray-500">
-          <span>F1 Telemetry App v1.0.0</span>
+          <span>Pitwall v1.0.0</span>
           <span>Powered by Claude AI</span>
         </div>
       </footer>

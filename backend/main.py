@@ -91,7 +91,7 @@ async def lifespan(app: FastAPI):
 
 # Create FastAPI app
 app = FastAPI(
-    title="F1 Telemetry API",
+    title="Pitwall API",
     description="Real-time F1 telemetry analysis with AI race engineer",
     version="1.0.0",
     lifespan=lifespan,
@@ -116,7 +116,7 @@ app.include_router(ai.router, prefix="/api")
 async def root():
     """Root endpoint."""
     return {
-        "name": "F1 Telemetry API",
+        "name": "Pitwall API",
         "version": "1.0.0",
         "status": "running",
         "udp_listening": udp_receiver.is_running if udp_receiver else False,

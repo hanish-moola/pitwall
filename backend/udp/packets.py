@@ -46,7 +46,14 @@ class PacketHeader:
     @classmethod
     def from_bytes(cls, data: bytes) -> "PacketHeader":
         """Parse header from bytes."""
-        values = struct.unpack(HEADER_FORMAT, data[:HEADER_SIZE])
+        values = list(struct.unpack(HEADER_FORMAT, data[:HEADER_SIZE]))
+        # session_uid is unsigned in the wire format but stored as a signed
+        # bigint in Postgres; reinterpret the top half of the range as
+        # negative so every value fits (it's only ever compared/stored, never
+        # used arithmetically).
+        session_uid_index = 6
+        if values[session_uid_index] >= 2**63:
+            values[session_uid_index] -= 2**64
         return cls(*values)
 
 
